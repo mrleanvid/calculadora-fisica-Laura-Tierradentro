@@ -89,4 +89,4 @@ El objetivo principal de esta aplicación es aplicar los conocimientos adquirido
 
 # Repositorio sugerido
 
-calculadora-fisica-laura-Tierradentro
+calculadora-fisica-Laura-Tierradentro
