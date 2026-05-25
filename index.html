@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Magnitudes Físicas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Calculadora de Magnitudes Físicas</h1>
+        <p class="nombre">Estudiante: Daniela Muñoz</p>
+    </header>
+
+    <div class="selector">
+        <label for="opciones">Seleccione el cálculo que desea realizar:</label>
+        <select id="opciones" onchange="mostrarCalculadora()">
+            <option value="">-- Seleccionar --</option>
+            <option value="velocidad">Velocidad</option>
+            <option value="aceleracion">Aceleración</option>
+            <option value="fuerza">Fuerza</option>
+            <option value="trabajo">Trabajo</option>
+            <option value="cinetica">Energía Cinética</option>
+            <option value="potencial">Energía Potencial</option>
+            <option value="densidad">Densidad</option>
+            <option value="presion">Presión</option>
+            <option value="carga">Carga Eléctrica</option>
+            <option value="ohm">Ley de Ohm</option>
+        </select>
+    </div>
+
+    <main>
+
+        <!-- Velocidad -->
+        <section class="card oculto" id="velocidad">
+            <h2>Velocidad</h2>
+            <p>Fórmula: v = d / t</p>
+            <input type="number" id="distancia" placeholder="Distancia (m)">
+            <input type="number" id="tiempo" placeholder="Tiempo (s)">
+            <button onclick="calcularVelocidad()">Calcular</button>
+            <div class="resultado-box" id="resultadoVelocidad"></div>
+        </section>
+
+        <!-- Aceleración -->
+        <section class="card oculto" id="aceleracion">
+            <h2>Aceleración</h2>
+            <p>Fórmula: a = Δv / Δt</p>
+            <input type="number" id="deltaV" placeholder="Cambio de velocidad">
+            <input type="number" id="deltaT" placeholder="Cambio de tiempo">
+            <button onclick="calcularAceleracion()">Calcular</button>
+            <div class="resultado-box" id="resultadoAceleracion"></div>
+        </section>
+
+        <!-- Fuerza -->
+        <section class="card oculto" id="fuerza">
+            <h2>Fuerza</h2>
+            <p>Fórmula: F = m · a</p>
+            <input type="number" id="masaF" placeholder="Masa (kg)">
+            <input type="number" id="aceleracionF" placeholder="Aceleración (m/s²)">
+            <button onclick="calcularFuerza()">Calcular</button>
+            <div class="resultado-box" id="resultadoFuerza"></div>
+        </section>
+
+        <!-- Trabajo -->
+        <section class="card oculto" id="trabajo">
+            <h2>Trabajo</h2>
+            <p>Fórmula: W = F · d · cos(θ)</p>
+            <input type="number" id="fuerzaTrabajo" placeholder="Fuerza (N)">
+            <input type="number" id="distanciaTrabajo" placeholder="Distancia (m)">
+            <input type="number" id="angulo" placeholder="Ángulo">
+            <button onclick="calcularTrabajo()">Calcular</button>
+            <div class="resultado-box" id="resultadoTrabajo"></div>
+        </section>
+
+        <!-- Energía Cinética -->
+        <section class="card oculto" id="cinetica">
+            <h2>Energía Cinética</h2>
+            <p>Fórmula: K = ½ · m · v²</p>
+            <input type="number" id="masaCinetica" placeholder="Masa (kg)">
+            <input type="number" id="velocidadCinetica" placeholder="Velocidad (m/s)">
+            <button onclick="calcularEnergiaCinetica()">Calcular</button>
+            <div class="resultado-box" id="resultadoCinetica"></div>
+        </section>
+
+        <!-- Energía Potencial -->
+        <section class="card oculto" id="potencial">
+            <h2>Energía Potencial</h2>
+            <p>Fórmula: U = m · g · h</p>
+            <input type="number" id="masaPotencial" placeholder="Masa (kg)">
+            <input type="number" id="altura" placeholder="Altura (m)">
+            <button onclick="calcularEnergiaPotencial()">Calcular</button>
+            <div class="resultado-box" id="resultadoPotencial"></div>
+        </section>
+
+        <!-- Densidad -->
+        <section class="card oculto" id="densidad">
+            <h2>Densidad</h2>
+            <p>Fórmula: ρ = m / V</p>
+            <input type="number" id="masaDensidad" placeholder="Masa (kg)">
+            <input type="number" id="volumen" placeholder="Volumen (m³)">
+            <button onclick="calcularDensidad()">Calcular</button>
+            <div class="resultado-box" id="resultadoDensidad"></div>
+        </section>
+
+        <!-- Presión -->
+        <section class="card oculto" id="presion">
+            <h2>Presión</h2>
+            <p>Fórmula: P = F / A</p>
+            <input type="number" id="fuerzaPresion" placeholder="Fuerza (N)">
+            <input type="number" id="area" placeholder="Área (m²)">
+            <button onclick="calcularPresion()">Calcular</button>
+            <div class="resultado-box" id="resultadoPresion"></div>
+        </section>
+
+        <!-- Carga Eléctrica -->
+        <section class="card oculto" id="carga">
+            <h2>Carga Eléctrica</h2>
+            <p>Fórmula: q = I · t</p>
+            <input type="number" id="corriente" placeholder="Corriente (A)">
+            <input type="number" id="tiempoCarga" placeholder="Tiempo (s)">
+            <button onclick="calcularCarga()">Calcular</button>
+            <div class="resultado-box" id="resultadoCarga"></div>
+        </section>
+
+        <!-- Ley de Ohm -->
+        <section class="card oculto" id="ohm">
+            <h2>Ley de Ohm</h2>
+            <p>Fórmula: V = I · R</p>
+            <input type="number" id="corrienteOhm" placeholder="Corriente (A)">
+            <input type="number" id="resistencia" placeholder="Resistencia (Ω)">
+            <button onclick="calcularOhm()">Calcular</button>
+            <div class="resultado-box" id="resultadoOhm"></div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
